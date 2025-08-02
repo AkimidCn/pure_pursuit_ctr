@@ -1,0 +1,13 @@
+<launch>
+    <param name="robot_description" textfile="$(find pure_pursuit_ctr)/urdf/fishbot.urdf"/>
+    <param name="use_gui" value="true"/>
+	<node name="pure_ctr_node" pkg="pure_pursuit_ctr" type="pure_ctr_sim_node" output = "screen"/>
+	<node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+	
+
+	<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+	<node pkg = "rviz" type = "rviz" name = "rviz" args="-d $(find pure_pursuit_ctr)/rviz/pure.rviz"/>
+
+
+</launch>
